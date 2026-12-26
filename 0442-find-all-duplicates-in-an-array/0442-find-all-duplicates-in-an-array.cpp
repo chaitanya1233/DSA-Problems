@@ -1,19 +1,21 @@
 class Solution {
 public:
     vector<int> findDuplicates(vector<int>& nums) {
-        
-
         vector<int> v;
-        sort(nums.begin(),nums.end());
-
-        for(int i = 1;i<nums.size();i++)
+        map<int,int> mp;
+        for(auto x : nums)
         {
-            if(nums[i] == nums[i-1])
+            mp[x]++;
+        }
+
+        for(auto x : mp)
+        {
+            if(x.second == 2)
             {
-                v.push_back(nums[i]);
+                v.push_back(x.first);
             }
         }
         return v;
-        
+
     }
 };
