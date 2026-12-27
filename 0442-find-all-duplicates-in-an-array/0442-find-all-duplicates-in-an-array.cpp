@@ -1,8 +1,9 @@
 class Solution {
 public:
     vector<int> findDuplicates(vector<int>& nums) {
-        vector<int> v;
-        map<int,int> mp;
+       vector<int> v;
+        unordered_map<int,int> mp;
+
         for(auto x : nums)
         {
             mp[x]++;
@@ -10,12 +11,12 @@ public:
 
         for(auto x : mp)
         {
-            if(x.second == 2)
+            if(x.second > 1)
             {
                 v.push_back(x.first);
             }
         }
-        return v;
 
+        return v;
     }
 };
