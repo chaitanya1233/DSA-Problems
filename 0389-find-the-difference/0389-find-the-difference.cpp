@@ -1,20 +1,25 @@
 class Solution {
 public:
-    char findTheDifference(string s, string t) {
+    char findTheDifference(string s, string t) {        
+        int freq[26] = {0};
 
-    sort(s.begin(), s.end());
-    sort(t.begin(), t.end());
-    char ch = ' ';
-    for(int i  = 0;i<t.size();i++)
-    {
-        
-        if(t[i] != s[i])
+        for(char ch : s)
         {
-            ch = t[i];
-            break;
+            freq[ch - 'a']++;
+        }    
+        for(char ch : t)
+        {
+            freq[ch - 'a']--;
         }
-    }
 
-    return ch;
-  }
+        for(int i = 0;i<26;i++)
+        {
+            if(freq[i] == -1)
+            {
+                return 'a'+ i;
+            }
+        }
+        return '\0';
+  }     
+
 };
