@@ -1,22 +1,24 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        int ans = -1;
         unordered_map<int,int> mp;
-        int n = nums.size();
 
+        int ans = -1;
+        int n = nums.size();
         for(auto x : nums)
         {
             mp[x]++;
         }
 
-        for(auto x:nums)
+        for(auto x : mp)
         {
-            if(mp[x] > (n/2))
+            if(x.second > (n/2))
             {
-                ans =  x;
+                ans = x.first;
             }
         }
         return ans;
+
+
     }
 };
